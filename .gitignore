@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+service-account*.json
+# local agent handoff
+.hack/*
+!.hack/CHANGES.md
+# deps/build
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+__pycache__/
+*.log
+.DS_Store
+
+# runtime data
+server/data/
+.npm-cache/
+test/.runtime-*/

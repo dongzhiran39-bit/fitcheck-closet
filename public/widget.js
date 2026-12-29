@@ -1,0 +1,5 @@
+(()=>{
+ const script=document.currentScript;if(!script)return;const host=new URL(script.src).origin;
+ function mount(){document.querySelectorAll('[data-fitcheck-tryon]').forEach(el=>{if(el.dataset.fitcheckMounted)return;el.dataset.fitcheckMounted='true';let button=el.querySelector('button');if(!button){button=document.createElement('button');button.textContent='Try it on ↗';button.style.cssText='background:#344e41;color:white;border:0;padding:14px 24px;font:inherit;cursor:pointer;border-radius:3px;width:100%';el.append(button);}button.addEventListener('click',()=>{const app=new URL('/',host);app.searchParams.set('embed','1');app.searchParams.set('product',new URL(el.dataset.productImage,location.href).href);app.searchParams.set('title',el.dataset.productTitle||'Retailer pick');app.searchParams.set('category',el.dataset.productCategory||'top');window.open(app.href,'_blank','noopener,noreferrer');});});}
+ mount();const observer=new MutationObserver(mount);observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
