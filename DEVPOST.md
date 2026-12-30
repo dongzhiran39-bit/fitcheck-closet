@@ -43,6 +43,7 @@ The public demo replays saved Clothsy results and does not generate new try-ons 
 - screenshots/03-demo-results.jpg
 - screenshots/04-retailer-widget.jpg
 - screenshots/05-zero-credit-review.jpg
+- screenshots/06-mobile-outfit.jpg
 
 ## Video title
 FitCheck Closet — Virtual Outfit Try-On with Clothsy AI
@@ -53,8 +54,8 @@ See how FitCheck Closet combines individual Clothsy AI try-ons into a complete o
 Narration is AI-generated (synthetic English voice). Background music and transition sound effects were created for this video.
 
 ## Links
-- Source code: to be added after publishing
-- Public demo: to be added after deployment
+- Source code: https://github.com/dongzhiran39-bit/fitcheck-closet
+- Public demo: https://dongzhiran39-bit.github.io/fitcheck-closet/
 - Public video: to be added after uploading to YouTube or Vimeo
 
 ## Built with
