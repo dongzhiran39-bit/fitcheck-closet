@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "personHash": "3318fa66a9f9a419785b372615327ea755e70f838a140681913c73d12d81973b",
+    "garmentIdentity": "faf597c4340d3e468d122a1363c460a1f18830a4934a3b6849e29b1b79dc546a",
+    "category": "top",
+    "combo": null,
+    "file": "a2f20582a4ef45909d496a6263ddbf751fdd8ee18bdc4b12f7279982783e987d.jpg",
+    "source": "Clothsy AI",
+    "clothsyId": "3d19bf26-8411-4e52-88bc-f0ec72ee0927"
+  },
+  {
+    "personHash": "3318fa66a9f9a419785b372615327ea755e70f838a140681913c73d12d81973b",
+    "garmentIdentity": "54f8e1e210ea356e7da7a3e5ca3e06849fe42131738fc8e616f49bdb6f3f0f2e",
+    "category": "bottom",
+    "combo": "top-denim-jacket+bottom-black-trousers",
+    "file": "95d23e70b336d2641be1d7c259e5fb2247dc287e80ea4b16497c097f3a2accb9.jpg",
+    "source": "Clothsy AI",
+    "clothsyId": "4e50b802-8b3c-4838-bc3c-d16490e01118"
+  }
+]

@@ -29,10 +29,11 @@ export class Engine {
  save(run){writeJson(`${this.dir}/runs/${run.id}.json`,run);}
  view(run){return run;}
  async process(run,input,quote){
-  let remaining=quote.credits;const results=new Map();let personId;
+  let remaining=quote.credits;const results=new Map();let personId;let stopped=false;
   const task=async(item,person,g,index,kind,combo)=>{
    const key=this.cache.key(person,g), cached=input.mode==='live'&&this.cache.get(key);
    if(cached){Object.assign(item,{status:'success',resultUrl:cached.resultUrl,cached:true,label:'Cached result · no credit used'});this.save(run);return cached;}
+   if(stopped&&input.mode==='live'){Object.assign(item,{status:'failed',message:'Skipped because an earlier try-on failed. No additional try-on was started.'});this.save(run);return null;}
    item.status='processing';this.save(run);
    if(input.mode==='demo'){await this.delay(this.demoMs);Object.assign(item,this.demo.result(hash(input.person),g,combo),{status:'success'});this.save(run);return {bytes:person,...item};}
    try {
@@ -51,7 +52,7 @@ export class Engine {
     const bytes=Buffer.from(await response.arrayBuffer());imageType(bytes);
     const saved=this.cache.put(key,bytes,{title:g.title,category:g.category,clothsyId:started.id,garmentIdentity:g.identity,personHash:hash(person),sample:g.sample||null,originalPersonHash:hash(input.person),combo:combo||null,kind});
     Object.assign(item,{status:'success',resultUrl:saved.resultUrl,label:'AI-generated try-on'});this.save(run);return saved;
-   }catch(e){Object.assign(item,{status:'failed',message:e instanceof AppError?e.message:friendlyMessage()});this.save(run);return null;}
+   }catch(e){stopped=true;Object.assign(item,{status:'failed',message:e instanceof AppError?e.message:friendlyMessage()});this.save(run);return null;}
   };
   try{
    for(let i=0;i<input.garments.length;i++){const g=input.garments[i];results.set(g.id,await task(run.items[i],input.person,g,i,'garment'));}

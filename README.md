@@ -41,7 +41,7 @@ Before live batch admission, the server checks account credits. `/api/credits` c
 
 ## Demo results: honest seeding
 
-**The supplied repo contained no real cached Clothsy output. No live calls were made to create fixtures.** Until results are supplied, demo simulates ~2.8 seconds per task and displays the unchanged sample person with an explicit placeholder notice. This exercises selection, progress, compare controls and PNG export but is not a garment rendering. The original photo is never presented as a genuine Clothsy result.
+The repository includes two real Clothsy AI results for the bundled sample person: the cropped denim jacket, and the same jacket combined with black wide-leg trousers. Demo mode replays these results with zero credits. The demo's standalone trousers card reuses the complete outfit and labels that reuse. Categories without a saved result show an explicit unchanged-photo placeholder. Saved demo images are only replayed by demo mode; they are not added to the live cache.
 
 To seed real replay after your own authorized live test:
 
@@ -93,12 +93,22 @@ This MVP is a **single-process, single-install** application. The global queue a
 
 Active polling cannot automatically resume after a server restart; saved progress and accepted IDs survive, and repeat batch IDs return that progress without creating extra jobs. Complete cache entries and budget remain valid. Finish active jobs before restarting. URLs are treated as garment identity; if a retailer changes bytes behind an unchanged URL, a cached result can be stale.
 
+## Public static demo
+
+Build the normal local application with `npm run build`. A normal build clears `dist`, so build the static version afterwards:
+
+```sh
+npm run build:static
+# For GitHub Pages:
+STATIC_BASE=/fitcheck-closet/ npm run build:static
+```
+
+Publish only the contents of `dist/static-demo/`. This version runs entirely in the browser, replays saved results, and contains neither the server nor an API key. It cannot consume Clothsy credits.
+
 ## Verification
 
-`npm test` uses Node's built-in runner with mocked fetch only. It covers API error mapping, safe network errors, idempotency headers, cache hits avoiding remote calls, persistent/concurrent budget checks, insufficient credits, varied outfit assembly, chained starts and audit logs, demo exact/fallback replay and image validation. No live Clothsy call is required.
+`npm test` uses Node's built-in test runner and mocked services. It covers API errors, idempotency, caching, budget limits, chained outfits, stopping after a failed try-on, bundled demo results, and image validation. Tests do not call Clothsy.
 
-In the build environment, all 13 tests passed, but npm registry DNS was unavailable and automatic approval rejected network installation. Consequently dependencies could not be installed and `npm run build` could not run (`vite: not found`). Run installation and build in a network-enabled environment before judging. No real Clothsy end-to-end validation has been performed, by request.
+## Current status (2026-12-31)
 
-## Current status (2026-12-29)
-
-Every live try-on start so far was refused by Clothsy with `502 START_FAILED` ("The try-on could not be started. No credit was used."), including Clothsy's own sample person and jacket images and the official SDK. Uploads and `GET /account` work, and the balance is still 20. No real result exists yet, so demo mode currently shows clearly labelled placeholders (the unchanged sample photo). Once one live run succeeds, run `npm run seed-demo` to copy the cached sample-person results into `public/demo/` for demo replay.
+Live integration was verified with Clothsy on December 31, 2026: one jacket try-on and one chained trousers try-on using the jacket result. Both saved results are bundled in `public/demo/`. See [DEVPOST.md](DEVPOST.md) for the project description.
